@@ -2,8 +2,8 @@ SESSION_TYPE=host
 
 if [ -n "$SSH_CLIENT" ] || [ -n "$SSH_TTY" ] || [ -n "$SSH_CONNECTION" ]; then
   SESSION_TYPE=remote/ssh
-else
-  case $(ps -o comm= -p $PPID) in
+elif [ "${PPID:-0}" -gt 0 ]; then
+  case $(ps -o comm= -p "$PPID" 2>/dev/null) in
     sshd|*/sshd) SESSION_TYPE=remote/ssh;;
   esac
 fi
